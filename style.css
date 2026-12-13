@@ -1,0 +1,582 @@
+
+/* =========================================
+   1. CSS RESET AND VARIABLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #635bdb;
+    --primary-dark: #4941b5;
+    --secondary: #14b8a6;
+
+    --background: #f4f6fb;
+    --surface: #ffffff;
+    --text: #20243a;
+    --muted: #737b91;
+
+    --border: #e5e8f0;
+
+    --danger: #ef4444;
+    --success: #16a34a;
+    --warning: #f59e0b;
+
+    --radius: 14px;
+    --small-radius: 8px;
+
+    --spacing: 16px;
+    --shadow: 0 5px 20px rgba(30, 40, 80, 0.07);
+}
+
+
+/* =========================================
+   2. GENERAL STYLES
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* =========================================
+   3. HEADER AND NAVIGATION
+========================================= */
+
+header {
+    background: var(--surface);
+    padding: 20px 5%;
+    box-shadow: var(--shadow);
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 28px;
+}
+
+header > p {
+    margin: 0;
+    color: var(--muted);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--small-radius);
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #eeedff;
+}
+
+header section {
+    background: #f4f3ff;
+    padding: 12px;
+    border-radius: var(--radius);
+}
+
+header section h2 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+header section p {
+    margin: 4px 0;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   4. MAIN PAGE LAYOUT
+========================================= */
+
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+main > section {
+    background: var(--surface);
+    padding: 22px;
+    margin-bottom: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+main > section > h2 {
+    color: var(--text);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+}
+
+
+/* =========================================
+   5. DASHBOARD CARDS
+========================================= */
+
+#dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+#dashboard > h2 {
+    grid-column: 1 / -1;
+}
+
+#dashboard article {
+    background: #f4f3ff;
+    padding: 20px;
+    border-radius: var(--radius);
+    border-left: 5px solid var(--primary);
+    transition: transform 0.3s ease;
+}
+
+#dashboard article:hover {
+    transform: translateY(-5px);
+}
+
+#dashboard article h3 {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0;
+}
+
+#dashboard article p {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 10px 0 0;
+}
+
+
+/* =========================================
+   6. TASK CREATION FORM
+========================================= */
+
+form {
+    width: 100%;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+legend {
+    color: var(--primary);
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--small-radius);
+    background: white;
+    color: var(--text);
+    margin-bottom: 10px;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.12);
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--primary);
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: var(--small-radius);
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   7. TASK LIST
+========================================= */
+
+#tasks table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#tasks thead {
+    display: none;
+}
+
+#tasks tbody {
+    display: grid;
+    gap: 16px;
+}
+
+#tasks tr {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+
+#tasks td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 5px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+}
+
+#tasks td:last-child {
+    border-bottom: none;
+}
+
+#tasks td::before {
+    font-weight: bold;
+    color: var(--muted);
+    text-align: left;
+}
+
+#tasks td:nth-child(1)::before { content: "Task"; }
+#tasks td:nth-child(2)::before { content: "Description"; }
+#tasks td:nth-child(3)::before { content: "Due Date"; }
+#tasks td:nth-child(4)::before { content: "Priority"; }
+#tasks td:nth-child(5)::before { content: "Category"; }
+#tasks td:nth-child(6)::before { content: "Status"; }
+#tasks td:nth-child(7)::before { content: "Completed"; }
+#tasks td:nth-child(8)::before { content: "Actions"; }
+
+#tasks td:last-child {
+    flex-wrap: wrap;
+}
+
+#tasks td button {
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+#tasks td button:last-child {
+    background: var(--danger);
+}
+
+#tasks td button:last-child:hover {
+    background: #b91c1c;
+}
+
+#tasks td input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--success);
+}
+
+
+/* =========================================
+   8. CATEGORIES
+========================================= */
+
+#categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+#categories > h2 {
+    grid-column: 1 / -1;
+}
+
+#categories article {
+    padding: 20px;
+    border-radius: var(--radius);
+    background: #f4f3ff;
+    border-left: 5px solid var(--primary);
+    transition: transform 0.3s ease;
+}
+
+#categories article:nth-of-type(2) {
+    border-color: #0ea5e9;
+}
+
+#categories article:nth-of-type(3) {
+    border-color: var(--success);
+}
+
+#categories article:nth-of-type(4) {
+    border-color: #f59e0b;
+}
+
+#categories article:nth-of-type(5) {
+    border-color: #ec4899;
+}
+
+#categories article:hover {
+    transform: translateY(-4px);
+}
+
+#categories article h3 {
+    margin-top: 0;
+}
+
+#categories article p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   9. SEARCH AND FILTER
+========================================= */
+
+#search form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#search form p {
+    margin: 0;
+    flex: 1;
+}
+
+#search button {
+    align-self: flex-start;
+}
+
+
+/* =========================================
+   10. ABOUT SECTION
+========================================= */
+
+#about p {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+footer {
+    background: #20243a;
+    color: white;
+    padding: 30px 5%;
+    text-align: center;
+}
+
+footer h2 {
+    color: #a9a3ff;
+}
+
+footer p {
+    color: #c5c8d5;
+}
+
+footer a {
+    color: #a9a3ff;
+}
+
+footer a:hover {
+    color: white;
+}
+
+
+/* =========================================
+   12. TABLET RESPONSIVENESS
+========================================= */
+
+@media (min-width: 768px) {
+
+    header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    header section {
+        width: 100%;
+    }
+
+    #dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #search form {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: end;
+    }
+
+    #search button {
+        align-self: end;
+        margin-bottom: 10px;
+    }
+
+    #tasks tr {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px 15px;
+    }
+}
+
+
+/* =========================================
+   13. DESKTOP RESPONSIVENESS
+========================================= */
+
+@media (min-width: 1024px) {
+
+    header {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    header section {
+        width: auto;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    #dashboard {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #tasks tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #tasks tr {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   14. LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1280px) {
+
+    main {
+        max-width: 1200px;
+    }
+
+    #categories {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    #tasks tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
