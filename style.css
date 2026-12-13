@@ -1,7 +1,4 @@
 
-/* =========================================
-   1. CSS RESET AND VARIABLES
-========================================= */
 
 * {
     box-sizing: border-box;
@@ -30,10 +27,6 @@
     --shadow: 0 5px 20px rgba(30, 40, 80, 0.07);
 }
 
-
-/* =========================================
-   2. GENERAL STYLES
-========================================= */
 
 html {
     scroll-behavior: smooth;
@@ -82,11 +75,6 @@ select,
 textarea {
     font: inherit;
 }
-
-
-/* =========================================
-   3. HEADER AND NAVIGATION
-========================================= */
 
 header {
     background: var(--surface);
@@ -146,11 +134,6 @@ header section p {
     color: var(--muted);
 }
 
-
-/* =========================================
-   4. MAIN PAGE LAYOUT
-========================================= */
-
 main {
     width: 92%;
     max-width: 1200px;
@@ -170,11 +153,6 @@ main > section > h2 {
     border-bottom: 2px solid var(--border);
     padding-bottom: 12px;
 }
-
-
-/* =========================================
-   5. DASHBOARD CARDS
-========================================= */
 
 #dashboard {
     display: grid;
@@ -210,11 +188,6 @@ main > section > h2 {
     color: var(--primary);
     margin: 10px 0 0;
 }
-
-
-/* =========================================
-   6. TASK CREATION FORM
-========================================= */
 
 form {
     width: 100%;
@@ -282,11 +255,6 @@ button:hover {
     background: var(--primary-dark);
     transform: translateY(-2px);
 }
-
-
-/* =========================================
-   7. TASK LIST
-========================================= */
 
 #tasks table {
     width: 100%;
@@ -365,11 +333,6 @@ button:hover {
     accent-color: var(--success);
 }
 
-
-/* =========================================
-   8. CATEGORIES
-========================================= */
-
 #categories {
     display: grid;
     grid-template-columns: 1fr;
@@ -417,11 +380,6 @@ button:hover {
     margin-bottom: 0;
 }
 
-
-/* =========================================
-   9. SEARCH AND FILTER
-========================================= */
-
 #search form {
     display: flex;
     flex-direction: column;
@@ -437,19 +395,9 @@ button:hover {
     align-self: flex-start;
 }
 
-
-/* =========================================
-   10. ABOUT SECTION
-========================================= */
-
 #about p {
     color: var(--muted);
 }
-
-
-/* =========================================
-   11. FOOTER
-========================================= */
 
 footer {
     background: #20243a;
@@ -473,11 +421,6 @@ footer a {
 footer a:hover {
     color: white;
 }
-
-
-/* =========================================
-   12. TABLET RESPONSIVENESS
-========================================= */
 
 @media (min-width: 768px) {
 
@@ -518,10 +461,6 @@ footer a:hover {
 }
 
 
-/* =========================================
-   13. DESKTOP RESPONSIVENESS
-========================================= */
-
 @media (min-width: 1024px) {
 
     header {
@@ -561,10 +500,6 @@ footer a:hover {
     }
 }
 
-
-/* =========================================
-   14. LARGE DESKTOP
-========================================= */
 
 @media (min-width: 1280px) {
 
